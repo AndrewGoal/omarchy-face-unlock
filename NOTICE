@@ -1,0 +1,13 @@
+Third-party notice
+==================
+
+The lock screen plugin in this repository is a modified copy of the
+"omarchy.lock" plugin from Omarchy:
+
+  https://github.com/omacom/omarchy
+  Copyright (c) David Heinemeier Hansson
+  Licensed under the MIT License.
+
+The face-recognition additions (Service.qml face PAM flow, LockView.qml
+empty-Enter trigger, pam/omarchy-lock-face, README) are licensed under the
+same MIT License; see LICENSE.
