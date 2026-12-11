@@ -2,6 +2,8 @@
 
 为 [Omarchy](https://github.com/omacom/omarchy) 锁屏加入 **Howdy 人脸解锁**：锁屏后按一次空回车启动人脸识别，识别失败仍可输入密码，原有的密码与指纹流程不受影响。
 
+![锁屏预览](docs/screenshot.png)
+
 实现方式是把 Omarchy 自带的 `omarchy.lock` Quickshell 插件克隆到用户目录，在锁屏自己的认证流程里新增一个独立的 PAM 服务：
 
 ```
@@ -83,8 +85,8 @@ sudo howdy add
 ## 限制
 
 - **只覆盖锁屏解锁**。当前 Omarchy 使用 greetd，且 `/etc/greetd/config.toml` 中 `[initial_session]` 为自动登录，开机不会经过人脸认证；旧版 SDDM 的 PAM 改动已被系统更新覆盖。
-- 基于 `omarchy.lock` 的 2025-11-10 快照修改，上游之后有壁纸缓存、抖动动画、session lock 状态发布等改动，本仓库**未合并**这些更新。
-- 仅在 Omarchy 4.6.0 + Quickshell 环境验证。
+- 基于 Omarchy 4.6.0 当前的 `omarchy.lock`（2025-12-05）应用人脸改动，保留上游的壁纸缓存、抖动动画、session lock 状态发布等修复；只在 `Service.qml` / `LockView.qml` 中增加了人脸相关代码。
+- 仅在 Omarchy 4.6.0 + Quickshell 环境验证。上游若大改锁屏，本仓库需要重新移植。
 
 ## License
 
